@@ -31,8 +31,8 @@ func TestBatch(t *testing.T) {
 	if e != nil || len(jobs) != 2 {
 		t.Fatal(jobs, e)
 	}
-	if out != filepath.Join(d, "trimmed") {
-		t.Fatal(out)
+	if expected, err := filepath.EvalSymlinks(filepath.Join(d, "trimmed")); err != nil || !samePath(out, expected) {
+		t.Fatalf("output directory = %q; expected %q; error = %v", out, expected, err)
 	}
 	jobs, _, e = makeJobs(d, "", ext, filter, true)
 	if e != nil || len(jobs) != 3 {
@@ -64,3 +64,4 @@ func TestBatch(t *testing.T) {
 		t.Fatal("invalid extension accepted")
 	}
 }
+
