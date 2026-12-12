@@ -1,6 +1,6 @@
 # Byte Trimmer
 
-A portable Windows utility for removing a configurable number of bytes from the beginning of a file or an entire folder of files. The default is **8,390 bytes**. The remaining bytes are copied unchanged, and the output file extension can be set independently.
+A portable Windows utility for removing a configurable number of bytes from the beginning of a file or an entire folder of files. The default is **8,390 bytes**. The remaining bytes are copied unchanged, and the output file extension can be set independently. I have used it for deleting headers or prefix on files.
 
 ## Download
 
