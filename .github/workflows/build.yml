@@ -1,0 +1,31 @@
+name: Build and test Windows app
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - name: Test
+        run: go test -v ./...
+      - name: Build portable application
+        shell: pwsh
+        run: |
+          $env:CGO_ENABLED = '0'
+          $env:GOARCH = 'amd64'
+          New-Item -ItemType Directory -Force dist | Out-Null
+          go build -trimpath -ldflags='-s -w -H=windowsgui' -o dist/ByteTrimmer.exe .
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item README.md,LICENSE dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ByteTrimmer-Windows-x64
+          path: dist/
